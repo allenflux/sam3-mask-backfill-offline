@@ -1,0 +1,13 @@
+[project]
+name = "sam3-mask-backfill-offline"
+description = "Offline-ready, memory-guarded ComfyUI custom node pack (sam3_mask_backfill) with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.2"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/sam3-mask-backfill-offline"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "sam3_mask_backfill (Offline)"
+Icon = ""

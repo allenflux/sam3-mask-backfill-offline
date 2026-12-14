@@ -1,4 +1,4 @@
-# sam3\_mask\_backfill · 接线图册
+# SAM 3 Mask Backfill · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -17,15 +17,7 @@
 
 工作流标识 `SAM3_Mask_BBOX_Backfill_Future`　·　菜单 `SAM3/Video Mask Helper`
 
-```mermaid
-flowchart LR
-    N["SAM3 Mask+BBOX Backfill (Future Fill Forward)"]
-    A["MASK<br/>BBOX<br/>mask_threshold · FLOAT<br/>max_gap · INT"] -->|必填| N
-    N -->|输出| Z["MASK<br/>BBOX"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SAM3 Mask+BBOX Backfill (Future Fill Forward) · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -42,15 +34,7 @@ flowchart LR
 
 工作流标识 `SafeLoadVideoFFmpegPath`　·　菜单 `Video Helper Suite 🎥🅥🅗🅢/SafeLoader`
 
-```mermaid
-flowchart LR
-    N["Safe Load Video (FFmpeg Path)"]
-    A["video · STRING<br/>force_rate · FLOAT<br/>frame_load_cap · INT<br/>skip_first_frames · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>frame_count · INT<br/>audio · AUDIO<br/>video_info · VHS_VIDEOINFO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Safe Load Video (FFmpeg Path) · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -70,17 +54,7 @@ flowchart LR
 
 工作流标识 `ReverseBatch`　·　菜单 `batch`
 
-```mermaid
-flowchart LR
-    N["Reverse Batch 帧数组反转"]
-    A["batch · MASK"] -->|必填| N
-    B["image · IMAGE"] -->|可选| N
-    N -->|输出| Z["MASK<br/>IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Reverse Batch（帧数组反转） · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -95,17 +69,7 @@ flowchart LR
 
 工作流标识 `FrameResamplePad`　·　菜单 `image/sequence`
 
-```mermaid
-flowchart LR
-    N["FrameResamplePad 重采样FPS(可选Mask+可选定长)"]
-    A["images · IMAGE<br/>source_fps · FLOAT<br/>target_fps · FLOAT"] -->|必填| N
-    B["masks · MASK<br/>target_total_frames · INT"] -->|可选| N
-    N -->|输出| Z["images · IMAGE<br/>masks · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![FrameResamplePad 重采样FPS(可选Mask+可选定长) · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -123,17 +87,7 @@ flowchart LR
 
 工作流标识 `ResizeLongestIfOver`　·　菜单 `image/sequence`
 
-```mermaid
-flowchart LR
-    N["ResizeLongestIfOver 长边超过阈值才缩放"]
-    A["images · IMAGE<br/>max_longer · INT<br/>interp_mode · COMBO"] -->|必填| N
-    B["masks · MASK"] -->|可选| N
-    N -->|输出| Z["images · IMAGE<br/>masks · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ResizeLongestIfOver 长边超过阈值才缩放 · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -150,15 +104,7 @@ flowchart LR
 
 工作流标识 `SAM3_MaskBboxForwardFillLimit`　·　菜单 `video/mask`
 
-```mermaid
-flowchart LR
-    N["SAM3_Mask Bbox Forward Fill Limit (带最大补帧数)"]
-    A["mask · MASK<br/>max_fill_frames · INT"] -->|必填| N
-    N -->|输出| Z["filled_mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SAM3_Mask Bbox Forward Fill Limit (带最大补帧数) · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
